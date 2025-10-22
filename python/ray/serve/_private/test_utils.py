@@ -739,13 +739,11 @@ def get_application_urls(
     for target_group in target_groups:
         for target in target_group.targets:
             if protocol == RequestProtocol.HTTP:
-                url = f"http://{target.ip}:{target.port}{route_prefix}"
+                urls.append(f"http://{target.ip}:{target.port}{route_prefix}")
             elif protocol == RequestProtocol.GRPC:
-                url = f"{target.ip}:{target.port}"
+                urls.append(f"{target.ip}:{target.port}")
             else:
                 raise ValueError(f"Unsupported protocol: {protocol}")
-            url = url.rstrip("/")
-            urls.append(url)
     return urls
 
 
